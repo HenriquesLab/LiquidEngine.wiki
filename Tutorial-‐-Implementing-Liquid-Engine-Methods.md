@@ -68,3 +68,19 @@ my_engine.benchmark(t_img,patch_size=5,patch_distance=5,h=0.1,sigma=1.0)
 
 ```
 
+### Optional features
+
+* `clear_benchmarks` and `testing` are optional boolean arguments that you can pass to the parent LiquidEngine class `__init__`. They are both False by default, but you can define them in your child class so you can change them at will. 
+
+```python
+(...)
+class MyLiquidEngineClass(LiquidEngine):
+    def __init__(self, clear_benchmarks=False, testing=False):
+        self._designation = "MyLiquidEngineClass"
+        super().__init__(clear_benchmarks=clear_benchmarks, testing=testing)
+(...)
+```
+
+If `clear_benchmarks` is True, previous benchmarks (if they exist) are deleted at class initialization time. If `testing`is True, everytime the `benchmark`method is called all of the outputs are compared with each other and a warning is printed if any of them differ. Be careful! In order to compare, the outputs of every method have to me saved into memory. 
+
+
