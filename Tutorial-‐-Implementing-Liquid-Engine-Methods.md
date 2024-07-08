@@ -84,7 +84,7 @@ If `clear_benchmarks` is True, previous benchmarks (if they exist) are deleted a
 
 * The `_compare_runs` is the method used to compare the outputs of benchmarks method whenever `testing` is True. By default it assumes all methods defined in your LiquidEngine class return a 2D or 3D array and checks if they different using Pearson's correlation. You can define custom comparison method, as long as your method outputs are consistent. For example, if all method in a LiquidEngine class return floats
 
-```
+```python
 def _compare_runs(self, output_1, output_2):
     
     if abs(output_1-output_2) <= 1e-3:
