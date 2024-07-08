@@ -54,9 +54,9 @@ class MyLiquidEngineClass(LiquidEngine):
         return denoise_nl_means(image, patch_size=patch_size, patch_distance=patch_distance, h=h, sigma=sigma, fast_mode=False)
 
 ```
-### 3. Test it
+### 3. Benchmark it!
 
-Import the your new class and test it!
+Import the your new class and test it! Follow along in this [video](https://www.youtube.com/watch?v=9hF7nLtFzoo).
 
 ```python
 import numpy as np
@@ -67,6 +67,10 @@ my_engine = MyLiquidEngineClass()
 my_engine.benchmark(t_img,patch_size=5,patch_distance=5,h=0.1,sigma=1.0)
 
 ```
+
+By default all LiquidEngine classes will store their benchmark files in the home folder of your user. 
+* In Windows, it should be similar to `C:\Users\username\.liquid_engine`
+* In MacOS and Linux it should be similar to `/Users/username/.liquid_engine`
 
 ### Optional features
 
