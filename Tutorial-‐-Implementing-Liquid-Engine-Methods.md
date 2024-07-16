@@ -96,3 +96,40 @@ def _compare_runs(self, output_1, output_2):
     else:
         return False
 ``` 
+
+* You can tag each function with custom identifiers by adding the tag prefixed by a @ in the docstring of the respective _run method. The tags serve as identifiers that the LiquidEngine agent can use to select the appropriate run type. For example, you can tag all methods that run on CPU with the tag "@cpu". If you run your LiquidEngine `run` class method with `run_type='cpu'`, the agent will choose the fastest method with the tag 'cpu'. Take, for example the LiquidEngine class built in the tutorial. You can define the _run method as follows:
+
+```python
+    def _run_ski_nlm_1(self, image, patch_size, patch_distance, h, sigma):
+        """
+        @one
+        @skimagenlm
+        """
+        return denoise_nl_means(image, patch_size=patch_size, patch_distance=patch_distance, h=h, sigma=sigma, fast_mode=True)
+
+    def _run_ski_nlm_2(self, image, patch_size, patch_distance, h, sigma):
+        """
+        @two
+        @skimagenlm
+        """
+        return denoise_nl_means(image, patch_size=patch_size, patch_distance=patch_distance, h=h, sigma=sigma, fast_mode=False)
+```
+
+You can interface with these methods in several ways:
+
+```python
+mle = MyLiquidEngineClass()
+
+# These two are equivalent
+mle.run(*args,**kwargs,run_type='ski_nlm_1')
+mle.run(*args,**kwargs,run_type='one')
+
+# These are also equivalent
+mle.run(*args,**kwargs,run_type='ski_nlm_2')
+mle.run(*args,**kwargs,run_type='two')
+
+# This one will choose the fastest of the two
+mle.run(*args,**kwargs,run_type='skimagenlm')
+
+
+```
