@@ -74,7 +74,7 @@ By default all LiquidEngine classes will store their benchmark files in the home
 
 ### Optional features
 
-* `clear_benchmarks` and `testing` are optional boolean arguments that you can pass to the parent LiquidEngine class `__init__`. They are both False by default, but you can define them in your child class so you can change them at will. 
+* `clear_benchmarks` and `testing` are optional boolean arguments that you can pass to the parent LiquidEngine class `__init__`. They are both False by default, but you can define them in your child class so you can change them at will. If `clear_benchmarks` is True, previous benchmarks (if they exist) are deleted at class initialization time. If `testing`is True, everytime the `benchmark`method is called all of the outputs are compared with each other and a warning is printed if any of them differ. Be careful. In order to compare, the outputs of every method have to be saved into memory.
 
 ```python
 (...)
@@ -83,10 +83,9 @@ class MyLiquidEngineClass(LiquidEngine):
         self._designation = "MyLiquidEngineClass"
         super().__init__(clear_benchmarks=clear_benchmarks, testing=testing)
 (...)
-```
-If `clear_benchmarks` is True, previous benchmarks (if they exist) are deleted at class initialization time. If `testing`is True, everytime the `benchmark`method is called all of the outputs are compared with each other and a warning is printed if any of them differ. Be careful! In order to compare, the outputs of every method have to me saved into memory. 
+``` 
 
-* The `_compare_runs` is the method used to compare the outputs of benchmarks method whenever `testing` is True. By default it assumes all methods defined in your LiquidEngine class return a 2D or 3D array and checks if they different using Pearson's correlation. You can define custom comparison method, as long as your method outputs are consistent. For example, if all method in a LiquidEngine class return floats
+* The `_compare_runs` is the method used to compare the outputs of benchmarks method whenever `testing` is True. By default it assumes all methods defined in your LiquidEngine class return a 2D or 3D array and checks if they are different using Pearson's correlation. You can define custom comparison methods, as long as your method outputs are consistent. For example, if all methods in a LiquidEngine class return floats:
 
 ```python
 def _compare_runs(self, output_1, output_2):
